@@ -15,7 +15,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: ezrabehr/domainposture-action@v1
+      - uses: elishafox2468/domainposture-action@v1
         with:
           domains: example.com, mail.example.com
           min-grade: B
@@ -42,3 +42,35 @@ Outputs: `report` (Markdown) and `lowest-grade`.
 CI catches regressions when it runs. For daily checks with alerts when a DNS record changes, plus client reports for agencies, see [DomainPosture plans](https://domainposture.domainposture-hq.workers.dev/pricing).
 
 License: MIT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
