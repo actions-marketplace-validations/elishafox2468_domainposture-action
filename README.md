@@ -42,33 +42,3 @@ Outputs: `report` (Markdown) and `lowest-grade`.
 CI catches regressions when it runs. For daily checks with alerts when a DNS record changes, plus client reports for agencies, see [DomainPosture plans](https://domainposture.domainposture-hq.workers.dev/pricing).
 
 License: MIT
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
