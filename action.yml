@@ -1,0 +1,35 @@
+name: "DomainPosture Email Security Check"
+description: "Fail CI when a domain's SPF, DKIM or DMARC email-authentication grade drops below your threshold. Free, no API key."
+author: "DomainPosture"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  domains:
+    description: "Comma- or newline-separated domains to check (e.g. example.com, mail.example.com)"
+    required: true
+  min-grade:
+    description: "Lowest acceptable grade (A, B, C, D or F). The step fails if any domain scores below it."
+    required: false
+    default: "B"
+  dkim-selector:
+    description: "Optional DKIM selector to verify (e.g. google, selector1, k1)"
+    required: false
+    default: ""
+outputs:
+  report:
+    description: "Markdown table with each domain's grade and score"
+    value: ${{ steps.check.outputs.report }}
+  lowest-grade:
+    description: "Lowest grade across the checked domains"
+    value: ${{ steps.check.outputs.lowest-grade }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        DP_DOMAINS: ${{ inputs.domains }}
+        DP_MIN_GRADE: ${{ inputs.min-grade }}
+        DP_SELECTOR: ${{ inputs.dkim-selector }}
+      run: bash "${{ github.action_path }}/check.sh"
